@@ -42,7 +42,7 @@
 - It is not a student, educational or evaluation edition: it is the same professional program in every plan, and nothing restricts commercial use.
 - A free account adds cloud jobs shared with FoundaTrix Studio and PileTrix Studio, version history, an AI assistant connector, and a free trial of every Pro feature.
 - Pro features include staged construction analysis, seismic design by AISC 341-22, tapered tubes to ASCE/SEI 48-19 with the pole and H-frame generators, IFC 4.3 and Revit export, the firm's name and logo on the report, and the structure link. Pro pricing has not been announced.
-- Pro costs $89 a month or $890 a year for StruTrix Studio, or $169 a month or $1,690 a year for all three programs, in US dollars before tax. From the program's next update it is sold by our merchant of record, which takes the payment; every Pro feature is free to try first.
+- Pro costs $89 a month or $890 a year for StruTrix Studio, or $169 a month or $1,690 a year for TripleTrix, all three programs together, in US dollars before tax. From the program's next update it is sold by our merchant of record, which takes the payment; every Pro feature is free to try first.
 
 ## Coming soon
 
@@ -65,4 +65,4 @@ These are not available yet, and what each will do may change before it ships.
 
 ## The family
 
-StruTrix Studio is one of three programs from RamisoftSolutions, with one account for all of them: FoundaTrix Studio for rigid foundations (https://www.foundatrix.com) and PileTrix Studio for piles (https://www.piletrix.com).
+StruTrix Studio is one of the three TripleTrix programs from RamisoftSolutions, with one account for all of them: FoundaTrix Studio for rigid foundations (https://www.foundatrix.com) and PileTrix Studio for piles (https://www.piletrix.com).
