@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Verification: AISC 360-22 Results Against Published Answers — StruTrix Studio</title>
-<meta name="description" content="StruTrix Studio's results beside the answers AISC published: 46 strengths from the AISC Design Examples within 1.35%, and the AISC 360-22 Commentary's second-order benchmarks within 0.37%. Where the program stands on code checks, load combinations, calculation reports, BIM and connection design." />
+<meta name="description" content="StruTrix Studio's results beside the answers AISC published: 46 strengths from the AISC Design Examples within 1.35%, and the AISC 360-22 Commentary's second-order benchmarks within 0.37%. Where the program stands on code checks, connection and floor design, load combinations, calculation reports and BIM." />
 <meta name="color-scheme" content="light dark" />
 <meta name="theme-color" content="#0a0f1c" />
 <meta property="og:type" content="website" />
@@ -26,7 +26,7 @@
       "name": "Can StruTrix Studio be used for real steel design?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes, within its scope. It is professional software for practising engineers: three-dimensional frames of linearly elastic members under static loads, analysed to first order or by the AISC 360-22 direct analysis method, with every steel member designed by LRFD or ASD. As with any program, the engineer stays responsible for the model, the loads and the results. Connections are designed separately for now."
+        "text": "Yes, within its scope. It is professional software for practising engineers: three-dimensional frames of linearly elastic members under static loads, analysed to first order or by the AISC 360-22 direct analysis method, with every steel member designed by LRFD or ASD. As with any program, the engineer stays responsible for the model, the loads and the results. Connections and steel deck floors are designed too, with Pro."
       }
     },
     {
@@ -66,7 +66,7 @@
       "name": "Does it design connections?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Not yet. Today it designs the members, and a seismic design reports the connections' required strengths. Connection design is in development as a Pro feature, down to every plate, bolt and weld by AISC 360-22 Chapter J and ANSI/AISC 358-22."
+        "text": "Yes, as a Pro feature since version 1.221: shear, moment, bracing, truss, splice and column base connections down to every plate, bolt and weld by AISC 360-22 Chapter J and the AISC Manual's methods, ANSI/AISC 358-22 and AISC Design Guides 24, 29 and 39, each connection type held to the AISC Design Examples. Truss and moment connections between hollow sections (Sections K3 and K4) are not in the library."
       }
     },
     {
@@ -74,7 +74,7 @@
       "name": "Which design codes does it cover?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "United States standards: AISC 360-22, ANSI/AISC 341-22, the member side of ANSI/AISC 358-22, ASCE 7-22, ASCE/SEI 48-19, ASCE MOP 74 and MOP 113, and the NESC. Eurocode, AS/NZS and other national steel codes are not offered."
+        "text": "United States standards: AISC 360-22, ANSI/AISC 341-22, ANSI/AISC 358-22, AISC Design Guides 24, 29 and 39, ANSI/SDI SD-2022, AISI S100-24 and S310-23, ASCE 7-22, ASCE/SEI 48-19, ASCE MOP 74 and MOP 113, and the NESC. Eurocode, AS/NZS and other national steel codes are not offered."
       }
     },
     {
@@ -288,13 +288,14 @@
           <tbody>
             <tr><th scope="row">Design-code checks</th><td><span class="badge badge--free">In the program</span></td><td>AISC 360-22 by LRFD and ASD at points no more than six inches apart, under every combination designed: tension, compression, flexure, shear, torsion and combined forces, with unbraced lengths found from the structure and every check citing its clause.</td></tr>
             <tr><th scope="row">Seismic and transmission design</th><td><span class="badge badge--premium">Pro</span></td><td>Seismic design by ANSI/AISC 341-22 with ASCE 7-22: moment frames, cantilever column systems, and concentrically, eccentrically and buckling-restrained braced frames. Tapered tubes by ASCE/SEI 48-19.</td></tr>
+            <tr><th scope="row">Floor design</th><td><span class="badge badge--premium">Pro</span></td><td>Bare, form and composite steel deck by ANSI/SDI SD-2022 and AISI S100-24, each floor designed as a diaphragm by AISI S310-23, and composite beams by AISC 360-22 Chapter I.</td></tr>
             <tr><th scope="row">Load combinations</th><td><span class="badge badge--free">In the program</span></td><td>The ASCE 7-22 generator writes the strength, allowable stress and service combinations, with notional loads, and a combination can be typed as it reads.</td></tr>
             <tr><th scope="row">Traceable calculations</th><td><span class="badge badge--free">In the program</span></td><td>A member detail works every check equation by equation with its clause, in a window or as a PDF. The typeset calculation report states the basis, the model, the loads, the combinations, the equilibrium, the reactions and every member's checks clause by clause. Free, with no watermark.</td></tr>
             <tr><th scope="row">BIM exchange</th><td><span class="badge badge--premium">Pro</span></td><td>Export to IFC 4.3 with true steel profiles, and to Revit 2025, 2026 and 2027 as native structural columns and framing through the Ramisoft add-in.</td></tr>
             <tr><th scope="row">Documentation</th><td><span class="badge badge--free">In the program</span></td><td>A built-in User's Manual in seventeen sections states every method, assumption and limit, with pictured tutorials and the standards it follows.</td></tr>
             <tr><th scope="row">Model size</th><td><span class="badge badge--free">In the program</span></td><td>No limit on joints, members, load cases or combinations. Developed and timed on a building of about 10,000 members, the analysis running on every core.</td></tr>
             <tr><th scope="row">Documented verification</th><td><span class="badge badge--free">On this page</span></td><td>The published answers above, beside the program's, and the automated tests that repeat them.</td></tr>
-            <tr><th scope="row">Connection design</th><td><span class="badge badge--soon">In development</span></td><td>Not in the released program. It designs the members; a seismic design works the member side of ANSI/AISC 358-22 prequalified moment connections and reports the connections' required strengths. Design of plates, bolts and welds by AISC 360-22 Chapter J is in development.</td></tr>
+            <tr><th scope="row">Connection design</th><td><span class="badge badge--premium">Pro</span></td><td>Plates, bolts and welds designed by AISC 360-22 Chapter J and the AISC Manual's methods, with the prequalified moment connections of ANSI/AISC 358-22 and AISC Design Guides 24, 29 and 39, each connection type held to the AISC Design Examples. Truss and moment connections between hollow sections are not in the library.</td></tr>
             <tr><th scope="row">Other countries' codes</th><td><span class="badge badge--plain">Not offered</span></td><td>The steel design follows United States standards. Eurocode, AS/NZS and other national steel codes are not offered.</td></tr>
             <tr><th scope="row">Record of use</th><td><span class="badge badge--plain">New</span></td><td>In the Microsoft Store since November 1, 2026, so it does not yet have a long record of use. Its frame analysis engine and steel checks also ship in FoundaTrix Studio.</td></tr>
           </tbody>
@@ -313,7 +314,7 @@
       <div class="faq">
         <details class="reveal" open>
           <summary>Can StruTrix Studio be used for real steel design?</summary>
-          <div><p>Yes, within its scope. It is professional software for practising engineers: three-dimensional frames of linearly elastic members under static loads, analysed to first order or by the AISC 360-22 direct analysis method, with every steel member designed by LRFD or ASD. As with any program, the engineer stays responsible for the model, the loads and the results. Connections are designed separately for now.</p></div>
+          <div><p>Yes, within its scope. It is professional software for practising engineers: three-dimensional frames of linearly elastic members under static loads, analysed to first order or by the AISC 360-22 direct analysis method, with every steel member designed by LRFD or ASD. As with any program, the engineer stays responsible for the model, the loads and the results. Connections and steel deck floors are designed too, with Pro.</p></div>
         </details>
         <details class="reveal">
           <summary>Are its AISC 360-22 checks verified?</summary>
@@ -333,11 +334,11 @@
         </details>
         <details class="reveal">
           <summary>Does it design connections?</summary>
-          <div><p>Not yet. Today it designs the members, and a seismic design reports the connections' required strengths. Connection design is in development as a Pro feature, down to every plate, bolt and weld by AISC 360-22 Chapter J and ANSI/AISC 358-22.</p></div>
+          <div><p>Yes, as a Pro feature since version 1.221: shear, moment, bracing, truss, splice and column base connections down to every plate, bolt and weld by AISC 360-22 Chapter J and the AISC Manual's methods, ANSI/AISC 358-22 and AISC Design Guides 24, 29 and 39, each connection type held to the AISC Design Examples. Truss and moment connections between hollow sections (Sections K3 and K4) are not in the library.</p></div>
         </details>
         <details class="reveal">
           <summary>Which design codes does it cover?</summary>
-          <div><p>United States standards: AISC 360-22, ANSI/AISC 341-22, the member side of ANSI/AISC 358-22, ASCE 7-22, ASCE/SEI 48-19, ASCE MOP 74 and MOP 113, and the NESC. Eurocode, AS/NZS and other national steel codes are not offered.</p></div>
+          <div><p>United States standards: AISC 360-22, ANSI/AISC 341-22, ANSI/AISC 358-22, AISC Design Guides 24, 29 and 39, ANSI/SDI SD-2022, AISI S100-24 and S310-23, ASCE 7-22, ASCE/SEI 48-19, ASCE MOP 74 and MOP 113, and the NESC. Eurocode, AS/NZS and other national steel codes are not offered.</p></div>
         </details>
         <details class="reveal">
           <summary>Is it a student or educational program?</summary>

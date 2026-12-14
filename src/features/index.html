@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Features — StruTrix Studio</title>
-<meta name="description" content="What StruTrix Studio computes: the 3D frame model, loads and ASCE 7-22 combinations, first-order and direct analysis, the equilibrium audit, staged construction analysis, AISC 360-22 steel design by LRFD and ASD, seismic design by AISC 341-22, tapered tubes to ASCE 48-19, results, reports and exports, and what it leaves out. Free, with no limit on model size." />
+<meta name="description" content="What StruTrix Studio computes: the 3D frame model, loads and ASCE 7-22 combinations, first-order and direct analysis and the Appendix 7 stability methods, the equilibrium audit, multi-storey buildings, staged construction analysis, AISC 360-22 steel design by LRFD and ASD, connection design, steel deck floors and composite beams, seismic design by AISC 341-22, tapered tubes to ASCE 48-19, results, reports and exports, and what it leaves out. Free, with no limit on model size." />
 <meta name="color-scheme" content="light dark" />
 <meta name="theme-color" content="#0a0f1c" />
 <meta property="og:type" content="website" />
@@ -70,12 +70,15 @@
     <div class="container">
       <ul>
         <li><a href="#model">Model</a></li>
+        <li><a href="#building">Buildings</a></li>
         <li><a href="#loads">Loads</a></li>
         <li><a href="#combinations">Combinations</a></li>
         <li><a href="#analysis">Analysis</a></li>
         <li><a href="#staged">Staged construction</a></li>
         <li><a href="#results">Results</a></li>
         <li><a href="#design">Steel design</a></li>
+        <li><a href="#connections">Connections</a></li>
+        <li><a href="#floors">Floors</a></li>
         <li><a href="#seismic">Seismic design</a></li>
         <li><a href="#tubes">Tapered tubes</a></li>
         <li><a href="#lines">Line loading</a></li>
@@ -138,8 +141,10 @@
           <ul class="check-list">
             <li>W, M, S, C, MC, L, WT, rectangular and round HSS and pipe, from the AISC Shapes Database v16.0, every property the database's own value</li>
             <li>ASTM A992, A572 Grade 50, A36, A500 Grade C, A1085 and A53 Grade B, or a general material of your own</li>
+            <li>Double angles and double channels back to back, bars and double tees, by their designation</li>
+            <li>A general section stated by its area, moments of inertia and torsion constant, analysed and designed by no standard</li>
             <li>Section sets: members that share a section, a material and design rules, sized together</li>
-            <li>A section stated by its properties alone, for a member that is not designed</li>
+            <li>With Pro, I sections welded from plates and composite columns, filled or encased</li>
           </ul>
         </div>
         <div class="spec-card spec-card--wide reveal">
@@ -152,6 +157,60 @@
           </ul>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- ===================== Multi-storey buildings ===================== -->
+  <section id="building" class="spotlight on-dark" aria-labelledby="building-title">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">Multi-storey buildings &middot; Free with an account &middot; New in 1.221</p>
+        <h2 id="building-title">A building drawn as typical floors and storeys, <span class="grad">built for you.</span></h2>
+        <p>A Building model may be drawn as typical floors and storeys: each floor drawn once, flat in its own plan, and set at every storey it is at the top of. The program builds the joints, members, loads and levels from them, so the columns line up from the base to the roof, and builds them again when a floor or a storey changes. The building modeller is free with a signed-in account; a building its floors govern is kept in the cloud.</p>
+      </div>
+      <div class="feature-row reveal">
+        <div class="feature-row__text">
+          <ul class="check-list">
+            <li>A typical floor holds its joints, its beams, girders and horizontal braces, its loads, the columns of the storey below at its joints, and its braced bays: a diagonal, a reversed diagonal, an X, a chevron or a V</li>
+            <li>Every drawing, modifying and load command works on a floor as on any model, with its tables and its Properties</li>
+            <li>Storeys of any height in the Stories table, each with its typical floor and whether its level is a rigid diaphragm; insert, move and delete storeys</li>
+            <li>The base pinned or fixed, column by column where it differs</li>
+            <li>Basements: a level held against sway by its walls, the seismic base at the top of the highest basement, and its walls' reactions listed</li>
+          </ul>
+        </div>
+        <figure class="shot">
+          <div class="shot__frame">
+            <div class="shot__bar"><img src="/favicon.svg" alt="" width="16" height="16" /><span class="shot__title">Typical floor &middot; Ten-story office building (example)</span><span class="shot__controls" aria-hidden="true"><span class="min"></span><span class="max"></span><span class="close"></span></span></div>
+            <div class="shot__body"><img src="/images/screens/building-typical-floor.webp" width="770" height="505" loading="lazy" alt="StruTrix Studio: a typical floor of the ten-story office building example drawn in its own plan on its grid, its moment frame beams, braced frame beams, girders, infill beams and collectors each coloured by section set with a legend of their sections." /></div>
+          </div>
+          <figcaption><strong>A typical floor, drawn once.</strong> Coloured by section set; every storey it is laid at follows it.</figcaption>
+        </figure>
+      </div>
+      <div class="spec-grid">
+        <div class="spec-card reveal">
+          <div class="spec-card__head"><p class="card__kicker">Starting a building</p><span class="badge badge--account">Free account</span></div>
+          <h3>A wizard that draws as you answer</h3>
+          <ul class="check-list">
+            <li>The bays along X and Y, the storey heights, the base and how the first storey's columns are held</li>
+            <li>The columns', beams' and braces' section sets, and the bracing of each outside face</li>
+            <li>The floors' and roof's dead and live loads, each live load's occupancy from ASCE 7-22 Table 4.3-1</li>
+            <li>A live 3D view of the building beside the pages, and its joints and members counted before it is built</li>
+          </ul>
+        </div>
+        <div class="spec-card reveal">
+          <div class="spec-card__head"><p class="card__kicker">Loads on a building</p><span class="badge badge--free">Free</span></div>
+          <h3>Live load reduced, wind generated</h3>
+          <ul class="check-list">
+            <li>Live load reduction by ASCE 7-22 Sections 4.7 and 4.8 in each beam's and column's design, from its tributary area and the floors it supports</li>
+            <li>The main wind force resisting system's load cases by the Directional Procedure of ASCE 7-22 Chapter 27, applied at the storey levels</li>
+            <li>Where you ask, each storey's drift checked under a serviceability wind</li>
+            <li>The earthquake by the equivalent lateral force, with the seismic design</li>
+          </ul>
+        </div>
+      </div>
+      <ul class="clauses reveal" aria-label="Provisions">
+        <li>ASCE 7-22 &sect;4.7</li><li>&sect;4.8</li><li>Table 4.3-1</li><li>Chapter 27 Part 1</li><li>&sect;11.2</li>
+      </ul>
     </div>
   </section>
 
@@ -170,6 +229,7 @@
           <ul class="check-list">
             <li>Joint forces and moments; member point loads and moments, in global or local axes</li>
             <li>Uniform or linearly varying loads over all or part of a member, per length or projected, so snow per unit of plan puts nothing on a column</li>
+            <li>A building's wind load cases generated by the ASCE 7-22 Directional Procedure, and its earthquake cases by the equivalent lateral force</li>
             <li>Thermal loads: a uniform change, and a difference between opposite faces</li>
             <li>Self-weight from each section's area and its material's unit weight, with a factor along each axis</li>
             <li>A load inside a member is never moved to a joint: its effect on the member's ends is found exactly</li>
@@ -206,6 +266,7 @@
             <li>"Lr or S or R" made one combination per choice, each lateral case in each of its senses</li>
             <li>The redundancy factor &rho;, the vertical seismic effect E<sub>v</sub> = 0.2&nbsp;S<sub>DS</sub>&nbsp;D and the orthogonal 100%/30% rule when asked</li>
             <li>Service combinations for deflections, and a row that repeats another left out and counted</li>
+            <li>Alternatives taken one at a time, a roof's balanced and drifted snow for one, and the live load at 0.5 where the standard permits it</li>
             <li>Each named after its row and direction: <code>ASCE 7-22 2.3.1 5a, W -X, notional -X</code></li>
           </ul>
         </div>
@@ -237,7 +298,7 @@
           <h3>AISC 360-22 Chapter C, as written</h3>
           <ul class="check-list">
             <li>Each member cut into short pieces with the stiffness its axial force gives it: P-&Delta; and P-&delta; both included</li>
-            <li>0.80 times the axial, shear and torsional stiffness and 0.80&nbsp;&tau;<sub>b</sub> times the flexural stiffness, &tau;<sub>b</sub> from each member's own axial force</li>
+            <li>0.80 times the axial, shear and torsional stiffness and 0.80&nbsp;&tau;<sub>b</sub> times the flexural stiffness, &tau;<sub>b</sub> judged on the force each member is designed for</li>
             <li>Iterated until the axial forces and the stiffness agree; a structure that buckles is reported unstable, naming where</li>
             <li>ASD analysed at 1.6 times the combination and divided back, as Section C2.1(d) requires</li>
             <li>Or an elastic second-order analysis at full stiffness, for the actual displacements under factored loads</li>
@@ -251,6 +312,24 @@
             <li>Compression-only springs for a footing that may lift, tension-only springs as their mirror</li>
             <li>The passes repeat until nothing changes, and the result lists what let go</li>
             <li>A structure left unable to stand is reported unstable, naming what let go</li>
+          </ul>
+        </div>
+        <div class="spec-card reveal">
+          <div class="spec-card__head"><p class="card__kicker">Stability methods</p><span class="badge badge--free">Free</span></div>
+          <h3>Appendix 7 beside the direct analysis</h3>
+          <ul class="check-list">
+            <li>The effective length method: a second-order analysis on the nominal stiffness with notional loads, each column designed for L<sub>c</sub> = K&nbsp;L, K stated, by the alignment chart or by the storey stiffness</li>
+            <li>The first-order analysis method: the additional lateral load N<sub>i</sub> of Equation A-7-3 at every gravity load and the moments amplified by B<sub>1</sub>, with K = 1.0</li>
+            <li>The direct analysis method stays the default; the method is the model's, one step you can undo</li>
+          </ul>
+        </div>
+        <div class="spec-card reveal">
+          <div class="spec-card__head"><p class="card__kicker">Shear deformation</p><span class="badge badge--free">Free</span></div>
+          <h3>Timoshenko members, in every analysis</h3>
+          <ul class="check-list">
+            <li>With the model's Shear Deformation option on, every analysis takes each member's deflection by shear as well as by bending</li>
+            <li>The shear area along each of a section's axes worked from its shape, or stated for a general section</li>
+            <li>On in every new model, so a deep, short member deflects as it should</li>
           </ul>
         </div>
         <div class="spec-card spec-card--wide reveal">
@@ -271,7 +350,7 @@
   <section id="staged" class="spotlight on-dark" aria-labelledby="staged-title">
     <div class="container">
       <div class="section-head reveal">
-        <p class="eyebrow">Staged construction analysis &middot; Pro &middot; New in 1.105</p>
+        <p class="eyebrow">Staged construction analysis &middot; Pro</p>
         <h2 id="staged-title">An addition analysed on the structure <span class="grad">as it actually stands.</span></h2>
         <p>The part of a structure that stands first already carries its sustained loads, and stands deformed under them, when the next part is built onto it. Analysed as one structure, the addition's stiffness would share loads it never carried: the existing members are understated and the new ones overstated. StruTrix Studio analyses each combination stage by stage instead. In the User's Manual's own example, a column added under an existing roof beam, the conventional analysis puts the existing columns' axial force 36% low and the new column's 60% high, and the governing ratio falls from 0.48 to 0.30. <a href="/#staged">See the comparison</a>.</p>
       </div>
@@ -354,7 +433,7 @@
       <div class="section-head reveal">
         <p class="eyebrow">Steel design &middot; Free</p>
         <h2 id="design-title">AISC 360-22, LRFD and ASD, at every station.</h2>
-        <p>Every run designs the steel from that run's own forces, at the very points the results report, so a design never analyses the structure again. A steel design is made from combinations analysed by the direct analysis method, so the required strengths include second-order effects and K is 1.0.</p>
+        <p>Every run designs the steel from that run's own forces, at the very points the results report, so a design never analyses the structure again. A steel design is made from the strength combinations analysed by the model's stability method, the direct analysis method unless you choose another, so the required strengths include second-order effects.</p>
       </div>
       <div class="spec-grid">
         <div class="spec-card reveal">
@@ -364,7 +443,8 @@
             <li>Tension (D), compression (E), flexure about both axes (F), shear both ways (G), combined forces and torsion (H)</li>
             <li>Every ratio with its limit state and its clause; a member's governing check is its largest under any combination</li>
             <li>Each combination designed by its own basis, so a model may carry LRFD and ASD combinations at once</li>
-            <li>A single angle in an X panel checked as cross bracing (E5)</li>
+            <li>A single angle in an X panel checked as cross bracing (E5); two angles or channels back to back as a built-up member (E6)</li>
+            <li>A tension member's rupture on its net area with the shear lag factor U, where its end connection is stated or read from an assigned gusset</li>
           </ul>
         </div>
         <div class="spec-card reveal">
@@ -397,7 +477,159 @@
             <li>ASCE MOP 113 deflection classes A, B and C for substation structures</li>
           </ul>
         </div>
+        <div class="spec-card reveal">
+          <div class="spec-card__head"><p class="card__kicker">Live load reduction</p><span class="badge badge--account">Free account</span></div>
+          <h3>ASCE 7-22 Sections 4.7 and 4.8, member by member</h3>
+          <ul class="check-list">
+            <li>In a multi-storey building, each beam's and column's tributary area, its live load element factor K<sub>LL</sub> and the floors it supports worked from the plans</li>
+            <li>Each live load case reduced on its own, and the reduced load used in the member's design</li>
+            <li>Roof live load reduced as Section 4.8 allows; the reductions tabled and printed in the report</li>
+          </ul>
+        </div>
+        <div class="spec-card reveal">
+          <div class="spec-card__head"><p class="card__kicker">Stability bracing</p><span class="badge badge--free">Free</span></div>
+          <h3>AISC 360-22 Appendix 6, read from the frame</h3>
+          <ul class="check-list">
+            <li>The members that brace a column or a beam found from the frame, point and torsional braces checked for their strength and stiffness</li>
+            <li>A floor's deck bracing the beams under it, and a kicker stated on the beam framing in, checked as the bottom flange's brace</li>
+            <li>A point whose bracing cannot be worked said as not checked, never as a pass</li>
+          </ul>
+        </div>
       </div>
+    </div>
+  </section>
+
+  <!-- ===================== Connection design (Pro) ===================== -->
+  <section id="connections" class="alt-band" aria-labelledby="connections-title">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow eyebrow--premium">Connection design &middot; Pro &middot; New in 1.221</p>
+        <h2 id="connections-title">Every plate, bolt and weld, designed where the analysis puts the force.</h2>
+        <p>A connection is a type from the library and whatever you state of it, assigned to member ends. Everything you do not state is fitted to the true sections it joins, and every run designs it at each end it stands at, under that end's own forces from every combination designed, each limit state checked by the clause it cites. A model holding connections is kept in the cloud.</p>
+      </div>
+      <div class="feature-row feature-row--flip reveal">
+        <div class="feature-row__text">
+          <ul class="check-list">
+            <li>A 3D editor with every plate, bolt and weld drawn to size and clickable: change a thickness or a diameter and the design follows at once</li>
+            <li>Every check worked out equation by equation with its clause, and a printed detail of the connection with its elevation and plan</li>
+            <li>Assigned end by end or by Auto-Assign, drawn on the model as symbols coloured by result</li>
+            <li>Every fit read for whether it can be built as drawn: parts in the same steel, a bolt that misses a ply or cannot be tightened, a weld on nothing; such a connection is no pass</li>
+            <li>Your own connections kept in a cloud library, ready for your other projects</li>
+          </ul>
+        </div>
+        <figure class="shot">
+          <div class="shot__frame">
+            <div class="shot__bar"><img src="/favicon.svg" alt="" width="16" height="16" /><span class="shot__title">Connection editor &middot; Reduced beam section</span><span class="shot__controls" aria-hidden="true"><span class="min"></span><span class="max"></span><span class="close"></span></span></div>
+            <div class="shot__body"><img src="/images/screens/connection-rbs.webp" width="954" height="398" loading="lazy" alt="StruTrix Studio's connection editor: a special moment frame beam framing into a wide-flange column with a reduced beam section, the beam's flanges cut back in a radius a short distance from the column's face, drawn in 3D on the true sections." /></div>
+          </div>
+          <figcaption><strong>A reduced beam section</strong> by ANSI/AISC 358-22, from the ten-story office building example.</figcaption>
+        </figure>
+      </div>
+      <div class="spec-grid">
+        <div class="spec-card reveal">
+          <div class="spec-card__head"><p class="card__kicker">Shear connections</p><span class="badge badge--premium">Pro</span></div>
+          <h3>From the Manual's tables to the clause</h3>
+          <ul class="check-list">
+            <li>Single plates, double angles, shear end plates, skewed double bent plates, unstiffened and stiffened seats, single angles and shear tees</li>
+            <li>Shear splices of one plate or two, bracket plates, a beam bearing on a girder, beam bearing plates, WT hangers and hanger plates</li>
+            <li>On a rectangular HSS column, through plates, a plate on a round HSS and an HSS strut's end plate</li>
+            <li>Bolts by Sections J3.6 to J3.11, their edge distances by J3.5, plates by J4, welds by J2 and the instantaneous centre method</li>
+          </ul>
+        </div>
+        <div class="spec-card reveal">
+          <div class="spec-card__head"><p class="card__kicker">Moment connections</p><span class="badge badge--premium">Pro</span></div>
+          <h3>Flange plates, welded flanges and end plates</h3>
+          <ul class="check-list">
+            <li>Flange-plated, bolted or welded, and directly welded flange connections, the column's side checked by Section J10</li>
+            <li>End plates in all fifteen configurations of AISC Design Guide 39, flush and extended, with the column's continuity plates</li>
+            <li>The prequalified connections of ANSI/AISC 358-22: reduced beam section, extended end plates, bolted flange plate, and welded unreinforced flange, welded web, designed for the moment and shear the seismic design works</li>
+          </ul>
+        </div>
+        <div class="spec-card reveal">
+          <div class="spec-card__head"><p class="card__kicker">Bracing and truss connections</p><span class="badge badge--premium">Pro</span></div>
+          <h3>Design Guide 29, by the uniform force method</h3>
+          <ul class="check-list">
+            <li>Corner and chevron gussets, the gusset the least convex plate that holds its brace's connection unless you state it</li>
+            <li>Braces bolted, welded, lapped on the gusset, spliced by tees, angles or flange plates, or slotted tubes; an HSS brace on an end tee by Design Guide 24</li>
+            <li>Joints of up to four braces designed once, from every member's forces in the same combination</li>
+            <li>Truss panel points, truss supports and heavy truss joints; a special concentrically braced frame's brace ends at its expected strength</li>
+          </ul>
+        </div>
+        <div class="spec-card reveal">
+          <div class="spec-card__head"><p class="card__kicker">Splices and bases</p><span class="badge badge--premium">Pro</span></div>
+          <h3>From the column's foot up</h3>
+          <ul class="check-list">
+            <li>Column splices, under biaxial bending and tension where they carry it, and a truss chord's splice</li>
+            <li>Column base plates with their anchor rods, on a wide flange or an HSS column, designed by LRFD or ASD</li>
+            <li>A brace landing at a column's foot on the base plate's own gusset</li>
+          </ul>
+        </div>
+      </div>
+      <ul class="clauses reveal" aria-label="Provisions">
+        <li>AISC 360-22 Chapter J</li><li>ANSI/AISC 358-22</li><li>ANSI/AISC 341-22</li><li>Design Guides 1, 24, 29 and 39</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===================== Floor design (Pro) ===================== -->
+  <section id="floors" aria-labelledby="floors-title">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow eyebrow--premium">Floor design &middot; Pro &middot; New in 1.221</p>
+        <h2 id="floors-title">Steel deck floors, designed twice by every run.</h2>
+        <p>A floor is an outline on plan at a level, of a floor type, with the openings of its level cut from it. It carries its own weight, its superimposed dead load and its live load one way to the members under it, may make its level's diaphragm, and is designed twice by every run: its deck carrying the floor's loads, and the floor as a diaphragm carrying its level's lateral force. A model holding floors is kept in the cloud.</p>
+      </div>
+      <div class="feature-row reveal">
+        <div class="feature-row__text">
+          <ul class="check-list">
+            <li>Floor types of a bare steel deck, a form deck with concrete or a composite steel deck-slab: the deck's profile, gauge and steel, the concrete, the reinforcement and the fastening, each value beside what the system takes when nothing is stated</li>
+            <li>Floors drawn on a level or on a typical floor as rectangles or outlines of any shape, edited corner by corner, with openings</li>
+            <li>The floors coloured on the model by their design, a detail of each with the deck's cross-section and every check worked out, and floors written to IFC as slabs</li>
+            <li>Your own floor types kept in a cloud library</li>
+          </ul>
+        </div>
+        <figure class="shot">
+          <div class="shot__frame">
+            <div class="shot__bar"><img src="/favicon.svg" alt="" width="16" height="16" /><span class="shot__title">Results &middot; Floor design</span><span class="shot__controls" aria-hidden="true"><span class="min"></span><span class="max"></span><span class="close"></span></span></div>
+            <div class="shot__body"><img src="/images/screens/floors-by-result.webp" width="868" height="597" loading="lazy" alt="StruTrix Studio: a three-storey braced steel building with a composite floor at each level and a roof deck, each floor coloured by its design ratio, its X-braced bays and columns drawn by member type." /></div>
+          </div>
+          <figcaption><strong>Every floor coloured by its design.</strong> From the User's Manual's roof deck diaphragm tutorial.</figcaption>
+        </figure>
+      </div>
+      <div class="spec-grid">
+        <div class="spec-card reveal">
+          <div class="spec-card__head"><p class="card__kicker">The deck</p><span class="badge badge--premium">Pro</span></div>
+          <h3>In strips, as a form and in service</h3>
+          <ul class="check-list">
+            <li>Each floor designed along strips in the direction of its span, each a continuous beam over the members it crosses, with patterned live load</li>
+            <li>As a form under the wet concrete and the construction loads, with ponding (SD-2022 Appendix 2)</li>
+            <li>A bare or form deck in service: flexure, shear, web crippling and their interactions (SD-2022 Sections D and E2, AISI S100-24)</li>
+            <li>A composite deck-slab: its flexure, one-way shear, live load deflection and temperature and shrinkage reinforcement (SD-2022 Section F)</li>
+          </ul>
+        </div>
+        <div class="spec-card reveal">
+          <div class="spec-card__head"><p class="card__kicker">The diaphragm</p><span class="badge badge--premium">Pro</span></div>
+          <h3>Along X and along Y</h3>
+          <ul class="check-list">
+            <li>A horizontal beam between the floor's lines of braced and moment frames, under its earthquake force by ASCE 7-22 Equation 12.10-1 and its wind</li>
+            <li>The deck's unit shear against its strength by AISI S310-23, with its chords and collectors</li>
+            <li>Whether it is flexible by ASCE 7-22 Section 12.3.1 where the floor type leaves that to calculation</li>
+          </ul>
+        </div>
+        <div class="spec-card reveal">
+          <div class="spec-card__head"><p class="card__kicker">Composite beams</p><span class="badge badge--premium">Pro</span></div>
+          <h3>AISC 360-22 Chapter I</h3>
+          <ul class="check-list">
+            <li>A beam marked composite acting with the slab of the composite deck-slab floor beside it, its effective width read from the floor</li>
+            <li>Its steel headed stud anchors stated, or the fewest that pass</li>
+            <li>Its construction stage under the wet concrete carried by the bare steel, and its deflections and camber</li>
+            <li>A beam that cannot act compositely designed as the steel alone, and the reason said</li>
+          </ul>
+        </div>
+      </div>
+      <ul class="clauses reveal" aria-label="Provisions">
+        <li>ANSI/SDI SD-2022</li><li>AISI S100-24</li><li>AISI S310-23</li><li>AISC 360-22 Chapter I</li><li>ASCE 7-22 &sect;12.10</li><li>&sect;12.3.1</li>
+      </ul>
     </div>
   </section>
 
@@ -405,7 +637,7 @@
   <section id="seismic" class="alt-band" aria-labelledby="seismic-title">
     <div class="container">
       <div class="section-head reveal">
-        <p class="eyebrow eyebrow--premium">Seismic design &middot; Pro &middot; New in 1.105</p>
+        <p class="eyebrow eyebrow--premium">Seismic design &middot; Pro</p>
         <h2 id="seismic-title">The seismic force-resisting system, designed by AISC&nbsp;341&#8209;22.</h2>
         <p>A Building model's seismic force-resisting systems are designed by ANSI/AISC 341-22 with the seismic requirements of ASCE 7-22, beside the AISC 360-22 design every member already has: a member of a system must pass both. The site's design accelerations and risk category give the seismic design category; in category A the steel is designed by AISC 360-22 alone. A model holding a seismic design is kept in the cloud.</p>
       </div>
@@ -465,7 +697,7 @@
           <h3>Required strengths, and what the drawings must show</h3>
           <ul class="check-list">
             <li>Every column base's required axial, shear and flexural strengths, and every column splice's where a column line changes section</li>
-            <li>The braced frames' connections' required strengths</li>
+            <li>The braced frames' connections' required strengths, the strengths their <a href="#connections">connection design</a> designs for</li>
             <li>What the construction documents must show: protected zones with their extents, demand critical welds, stability bracing, gussets and tapered splices</li>
             <li>The protected zones drawn on their members, a seismic section in the calculation report, and each seismic member's design in the IFC file</li>
           </ul>
@@ -588,7 +820,7 @@
     <div class="container">
       <div class="assistant reveal">
         <div class="assistant__text">
-          <p class="eyebrow eyebrow--premium">Pro &middot; The structure link &middot; New in 1.105</p>
+          <p class="eyebrow eyebrow--premium">Pro &middot; The structure link</p>
           <h2 id="link-title">Reactions handed to your foundations and piles.</h2>
           <p>A save after a run carries each support's reactions under each basic load case and each combination solved. FoundaTrix Studio and PileTrix Studio, in the same job, read them as their loads, the latest saved version before every run.</p>
           <ul class="check-list">
@@ -641,23 +873,27 @@
       <div class="card-grid">
         <div class="card reveal">
           <h3>Members only</h3>
-          <p>No plates, walls or solids. A floor or a wall is represented by the loads it delivers to the members.</p>
+          <p>No plates, walls or solids. A floor delivers its loads to the members and may hold its level together as a rigid diaphragm, but is no element of the analysis; a wall is represented by the loads it delivers.</p>
         </div>
         <div class="card reveal">
           <h3>Static and elastic</h3>
           <p>No modal, response-spectrum or time-history analysis, and no material nonlinearity: members are linearly elastic, with small displacements.</p>
         </div>
         <div class="card reveal">
-          <h3>No building wind generator</h3>
-          <p>Wind load cases on a building are entered as loads; its earthquake cases are generated by the equivalent lateral force, and no modal response spectrum analysis is offered. The line loading writes a line's wind on its wires and structure.</p>
+          <h3>Lateral loads by the static procedures</h3>
+          <p>A building's wind is generated by the Directional Procedure and its earthquake by the equivalent lateral force; no modal response spectrum analysis is offered. The line loading writes a line's wind on its wires and structure.</p>
         </div>
         <div class="card reveal">
-          <h3>Direct analysis for design</h3>
-          <p>The amplified first-order method of Appendix 8 is not offered: a strength combination analysed to first order is not designed, and the program says so.</p>
+          <h3>The stability methods</h3>
+          <p>Appendix 8's amplified first-order analysis is offered only as the first-order method's B<sub>1</sub> and B<sub>2</sub>. Under the effective length or first-order method, the seismic design, composite members and tapered tubes designed by AISC 360-22 are not designed, and the first-order method is not optimised.</p>
         </div>
         <div class="card reveal">
-          <h3>Steel members only</h3>
-          <p>No concrete, wood, cold-formed steel or aluminium design, and no connection or base plate design; a seismic design reports the connections' required strengths. <a href="/#connection-design">Connection design</a> and <a href="/#composite-deck">composite metal deck design</a> are coming soon.</p>
+          <h3>Steel, and the steel deck floors</h3>
+          <p>No concrete, wood, cold-formed steel or aluminium design, but for the <a href="#floors">steel deck floors</a>. Pin-connected members and eyebars, and composite plate shear walls, are not designed.</p>
+        </div>
+        <div class="card reveal">
+          <h3>Connections in the library</h3>
+          <p><a href="#connections">Connection design</a> covers the library's types. Truss and moment connections between hollow sections (Sections K3 and K4) are not in it, and every bolted brace attachment uses bearing bolts.</p>
         </div>
         <div class="card reveal">
           <h3>Lines, within their limits</h3>
@@ -669,7 +905,7 @@
         </div>
         <div class="card reveal">
           <h3>Seismic design</h3>
-          <p>Composite systems, steel plate shear walls, special truss moment frames, multi-tiered braced frames and built-up members are not designed, nor a connection's plates, bolts and welds; exceptions that need a nonlinear analysis are not taken.</p>
+          <p>Composite systems, steel plate shear walls, special truss moment frames, multi-tiered braced frames and built-up members are not designed, nor a brace end by gusset where no connection in the library fits it; exceptions that need a nonlinear analysis are not taken.</p>
         </div>
       </div>
     </div>
@@ -706,9 +942,14 @@
         <li>ANSI/AISC 360-22 (2022). <em>Specification for Structural Steel Buildings.</em> American Institute of Steel Construction.</li>
         <li>AISC (2023). <em>Steel Construction Manual</em>, 16th ed., and the AISC Shapes Database, version 16.0.</li>
         <li>AISC Design Guide 28. <em>Stability Design of Steel Buildings.</em></li>
+        <li>AISC Design Guides 24, <em>Hollow Structural Section Connections</em>; 29, <em>Vertical Bracing Connections: Analysis and Design</em>; and 39, <em>End-Plate Moment Connections.</em></li>
+        <li>AISC (2023). <em>Design Examples</em>, version 16.0.</li>
         <li>ANSI/AISC 341-22 (2022). <em>Seismic Provisions for Structural Steel Buildings.</em> American Institute of Steel Construction.</li>
         <li>ANSI/AISC 358-22 (2022). <em>Prequalified Connections for Special and Intermediate Steel Moment Frames for Seismic Applications.</em> American Institute of Steel Construction.</li>
         <li>ASCE/SEI 7-22 (2022). <em>Minimum Design Loads and Associated Criteria for Buildings and Other Structures.</em> American Society of Civil Engineers.</li>
+        <li>ANSI/SDI SD-2022 (2022). <em>Standard for Steel Deck.</em> Steel Deck Institute.</li>
+        <li>AISI S100-24. <em>North American Specification for the Design of Cold-Formed Steel Structural Members.</em> American Iron and Steel Institute.</li>
+        <li>AISI S310-23. <em>North American Standard for the Design of Profiled Steel Diaphragm Panels.</em> American Iron and Steel Institute.</li>
         <li>ASCE/SEI 48-19 (2019). <em>Design of Steel Transmission Pole Structures.</em> American Society of Civil Engineers.</li>
         <li>ASCE (2020). <em>Electrical Transmission Line Structural Loading</em>, Manual of Practice No. 74, 4th ed.</li>
         <li>ASCE (2023). <em>Substation Structure Design Guide</em>, Manual of Practice No. 113, 2nd ed.</li>
