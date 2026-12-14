@@ -34,7 +34,7 @@ Multi-storey buildings drawn floor by floor, connection design, floors of steel 
 - In a second-order analysis, a member partially fixed at an end by a rotational spring and carrying no load along its length has the shear and moment statics gives; they had been worked from its own rotation at the spring, not the joint's.
 - A support spring far stiffer than the members at its joint no longer hides the joint's other directions, where a stable structure could be answered with forces tens of percent off. Run such a model again.
 - Every first-order solution is refined against its own residual, so a structure whose equations are nearly singular is answered to its closed form or refused in words.
-- Independent reviews of the seismic design and of the connection design: in the seismic design a check that cannot be made is said as not checked wherever it stands, never as a pass; in the connections a bolt's least edge distance and the base metal beside a weld are checked wherever they apply.
+- The seismic design and the connection design debugged and improved: in the seismic design a check that cannot be made is said as not checked wherever it stands, never as a pass; in the connections a bolt's least edge distance and the base metal beside a weld are checked wherever they apply.
 
 In the Microsoft Store as version 1.2.21.0. A model holding connections, floors, composite beams, welded plate girders or composite columns is kept in the cloud, as is a building while its floors govern it.
 
